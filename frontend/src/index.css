@@ -1,0 +1,573 @@
+/* ================= GLOBAL ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #fff7d6, #fff);
+  overflow-x: hidden;
+}
+
+/* ================= GOLD ANIMATION ================= */
+@keyframes goldGlow {
+  0% { box-shadow: 0 0 8px #ffd700; }
+  50% { box-shadow: 0 0 22px #ffae00; }
+  100% { box-shadow: 0 0 8px #ffd700; }
+}
+
+@keyframes rainbowFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ================= BUTTON ================= */
+.gold-btn {
+  background: linear-gradient(
+    120deg,
+    gold,
+    orange,
+    #ffdd55,
+    gold
+  );
+  background-size: 300% 300%;
+  animation: rainbowFlow 3s linear infinite;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #000;
+  transition: transform 0.3s ease;
+}
+
+.gold-btn:hover {
+  transform: scale(1.1);
+  animation: goldGlow 1.2s infinite;
+}
+
+/* ================= PRODUCT GRID ================= */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  padding: 40px;
+}
+
+/* ================= PRODUCT CARD ================= */
+.product-card {
+  background: linear-gradient(
+    145deg,
+    #fff,
+    #fff3c2
+  );
+  border-radius: 18px;
+  padding: 18px;
+  text-align: center;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 215, 0, 0.35),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: 0.6s;
+}
+
+.product-card:hover::before {
+  transform: translateX(100%);
+}
+
+.product-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  animation: goldGlow 1.5s infinite;
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.product-card h3 {
+  margin: 10px 0;
+}
+
+.product-card p {
+  font-size: 14px;
+  color: #333;
+}
+
+/* ================= CART ================= */
+.cart-box {
+  max-width: 600px;
+  margin: 40px auto;
+  background: linear-gradient(135deg, #fffbe6, #fff);
+  border-radius: 18px;
+  padding: 25px;
+  animation: goldGlow 2s infinite;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px dashed #ffcc00;
+}
+
+/* ================= ADD PRODUCT ================= */
+.add-form {
+  max-width: 520px;
+  margin: 40px auto;
+  background: linear-gradient(145deg, #1a1a1a, #000);
+  padding: 30px;
+  border-radius: 22px;
+  animation: goldGlow 1.5s infinite;
+}
+
+.add-form h2 {
+  color: gold;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.add-form input,
+.add-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 14px;
+  border: none;
+  background: #222;
+  color: gold;
+}
+
+/* ================= DHANU WOW PRODUCT FORM ================= */
+
+.dhanu-product-form {
+  max-width: 720px;
+  margin: 80px auto;
+  padding: 45px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #0f0f0f, #1c1c1c);
+  box-shadow:
+    0 0 40px rgba(255, 215, 0, 0.4),
+    inset 0 0 25px rgba(255, 215, 0, 0.15);
+  animation: dhanuGlow 3s infinite alternate;
+}
+
+/* Title */
+.dhanu-product-form h2 {
+  text-align: center;
+  font-size: 36px;
+  color: gold;
+  margin-bottom: 35px;
+  text-shadow: 0 0 30px gold;
+}
+
+/* Inputs */
+.dhanu-product-form input,
+.dhanu-product-form textarea {
+  width: 100%;
+  padding: 16px 20px;
+  margin-bottom: 22px;
+  border-radius: 16px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: #fff;
+  background: rgba(255,255,255,0.12);
+  box-shadow: inset 0 0 12px rgba(255,215,0,0.35);
+  transition: all 0.35s ease;
+}
+
+/* Placeholder */
+.dhanu-product-form input::placeholder,
+.dhanu-product-form textarea::placeholder {
+  color: #ffdd7a;
+}
+
+/* Focus effect */
+.dhanu-product-form input:focus,
+.dhanu-product-form textarea:focus {
+  background: rgba(255,255,255,0.22);
+  box-shadow: 0 0 28px gold;
+  transform: scale(1.03);
+}
+
+/* Add Product Button */
+.dhanu-product-form button {
+  width: 100%;
+  padding: 18px;
+  border-radius: 40px;
+  border: none;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #000;
+  background: linear-gradient(135deg, gold, orange);
+  box-shadow: 0 0 35px rgba(255,215,0,0.9);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Moving shine */
+.dhanu-product-form button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.8),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: 0.6s;
+}
+
+.dhanu-product-form button:hover::before {
+  transform: translateX(100%);
+}
+
+/* Hover */
+.dhanu-product-form button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 65px rgba(255,215,0,1);
+}
+
+/* Click */
+.dhanu-product-form button:active {
+  transform: scale(0.94);
+}
+
+/* ================= ANIMATION ================= */
+@keyframes dhanuGlow {
+  0% {
+    box-shadow:
+      0 0 30px rgba(255,215,0,0.4),
+      inset 0 0 20px rgba(255,215,0,0.15);
+  }
+  100% {
+    box-shadow:
+      0 0 80px rgba(255,215,0,1),
+      inset 0 0 35px rgba(255,215,0,0.4);
+  }
+}
+
+/* =========================
+   GLOBAL WOW THEME
+========================= */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: radial-gradient(circle at top, #fff3c4, #ffef9f, #ffe066);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* =========================
+   RAINBOW ANIMATION
+========================= */
+@keyframes rainbow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =========================
+   NAVBAR FIX (IF ANY)
+========================= */
+nav, header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: linear-gradient(
+    270deg,
+    #ff9800,
+    #ffc107,
+    #ff5722,
+    #ffc107
+  );
+  background-size: 400% 400%;
+  animation: rainbow 8s ease infinite;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* =========================
+   CART PAGE
+========================= */
+h2 {
+  text-align: center;
+  font-size: 48px;
+  color: #ffb300;
+  text-shadow: 0 0 20px rgba(255,193,7,0.8);
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ffd54f; }
+  to   { text-shadow: 0 0 30px #ffb300; }
+}
+
+/* CART CONTAINER */
+.cart-container {
+  max-width: 900px;
+  margin: 60px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* CART ITEM CARD */
+.cart-container > div {
+  background: linear-gradient(145deg, #fff9e6, #ffe082);
+  border-radius: 25px;
+  padding: 22px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow:
+    0 20px 40px rgba(255,193,7,0.4),
+    inset 0 0 15px rgba(255,255,255,0.6);
+  transition: all 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+.cart-container > div:hover {
+  transform: translateY(-8px) rotateX(6deg) rotateY(-6deg) scale(1.03);
+  background: linear-gradient(270deg, #ffd54f, #ffb300, #ffd54f);
+  background-size: 400% 400%;
+  animation: rainbow 3s linear infinite;
+}
+
+/* PRODUCT NAME */
+.cart-container b {
+  font-size: 22px;
+  color: #3e2723;
+}
+
+/* PRICE */
+.cart-container span,
+.cart-container b + text {
+  font-size: 18px;
+  font-weight: bold;
+  color: #5d4037;
+}
+
+/* =========================
+   REMOVE BUTTON (🔥🔥🔥)
+========================= */
+button {
+  border: none;
+  padding: 12px 26px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(
+    270deg,
+    #ff9800,
+    #ff5722,
+    #ffc107
+  );
+  background-size: 400% 400%;
+  color: #000;
+  box-shadow:
+    0 0 15px rgba(255,152,0,0.8),
+    0 0 35px rgba(255,193,7,0.8);
+  animation: rainbow 4s linear infinite;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.15) rotate(-2deg);
+  box-shadow:
+    0 0 25px rgba(255,215,64,1),
+    0 0 60px rgba(255,193,7,1);
+}
+
+/* =========================
+   ADD PRODUCT FORM WOW
+========================= */
+input, textarea {
+  padding: 14px 18px;
+  margin: 8px;
+  border-radius: 18px;
+  border: none;
+  font-size: 16px;
+  background: linear-gradient(145deg, #fffde7, #fff9c4);
+  box-shadow: inset 0 0 10px rgba(255,193,7,0.4);
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  box-shadow:
+    0 0 20px rgba(255,193,7,0.8),
+    inset 0 0 15px rgba(255,255,255,0.9);
+  transform: scale(1.05);
+}
+
+/* =========================
+   FOOTER (SMALL + WOW)
+========================= */
+footer {
+  margin-top: 80px;
+  padding: 18px;
+  text-align: center;
+  font-weight: bold;
+  color: #000;
+  background: linear-gradient(
+    270deg,
+    #ffeb3b,
+    #ff9800,
+    #ffc107
+  );
+  background-size: 400% 400%;
+  animation: rainbow 6s linear infinite;
+  box-shadow: 0 -10px 30px rgba(255,193,7,0.5);
+}
+
+/* =========================
+   SMOOTH PAGE ENTRY
+========================= */
+* {
+  animation: pageFade 0.8s ease;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= CART PAGE ================= */
+
+.cart-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #fff6c3, #ffe27a, #ffcf33);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 40px;
+  animation: bgMove 10s infinite alternate;
+}
+
+@keyframes bgMove {
+  0% { background-position: left; }
+  100% { background-position: right; }
+}
+
+.cart-page h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #ff9800;
+  margin-bottom: 40px;
+  text-shadow: 0 4px 20px rgba(255,165,0,0.6);
+}
+
+/* ================= CART ITEM CARD ================= */
+
+.cart-item {
+  width: 70%;
+  max-width: 700px;
+  background: linear-gradient(145deg, #ffc107, #ffb300);
+  border-radius: 25px;
+  padding: 25px 35px;
+  margin-bottom: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-shadow:
+    0 15px 30px rgba(0,0,0,0.25),
+    inset 0 0 15px rgba(255,255,255,0.4);
+
+  transform-style: preserve-3d;
+  transition: all 0.4s ease;
+}
+
+.cart-item:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow:
+    0 30px 60px rgba(0,0,0,0.35),
+    0 0 30px rgba(255,193,7,0.9);
+}
+
+/* ================= TEXT ================= */
+
+.cart-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #3e2723;
+}
+
+.cart-price {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #000;
+  margin-left: auto;
+  margin-right: 30px;
+}
+
+/* ================= REMOVE BUTTON ================= */
+
+.cart-item button {
+  padding: 12px 28px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+
+  font-size: 1rem;
+  font-weight: 700;
+  color: #000;
+
+  background: linear-gradient(
+    270deg,
+    #ffeb3b,
+    #ff9800,
+    #ff5722,
+    #ffeb3b
+  );
+  background-size: 400% 400%;
+
+  box-shadow:
+    0 8px 20px rgba(0,0,0,0.3),
+    inset 0 0 10px rgba(255,255,255,0.4);
+
+  animation: rainbowBtn 6s linear infinite;
+  transition: all 0.3s ease;
+}
+
+@keyframes rainbowBtn {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.cart-item button:hover {
+  transform: scale(1.15) rotate(-2deg);
+  box-shadow: 0 0 30px rgba(255,87,34,0.9);
+}
+
+.cart-item button:active {
+  transform: scale(0.95);
+}
+
+
+
